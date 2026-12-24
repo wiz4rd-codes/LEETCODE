@@ -4,10 +4,10 @@ class Solution:
         b = len(numbers)
         while a<b:
             sum = numbers[a-1]+numbers[b-1] 
-            if sum< target:
-                a +=1
-            elif sum>target: 
-                b-=1
-            else:
+            if sum == target:
                 return [a,b]
+            elif sum< target:
+                a +=1
+            else: 
+                b-=1
         return []
