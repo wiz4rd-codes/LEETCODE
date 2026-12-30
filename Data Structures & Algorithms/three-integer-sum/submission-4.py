@@ -1,0 +1,24 @@
+class Solution:
+    def threeSum(self, nums: List[int]) -> List[List[int]]:
+        nums = sorted(nums)
+        output = []
+        for i in range(len(nums)-2):
+            j = i+1
+
+            
+            k = len(nums)-1
+            target = - nums[i]
+            
+            while (j<k) :
+                if nums[j]+nums[k] == target : 
+                    output.append([nums[i],nums[j],nums[k]])
+                    j +=1
+                    k-=1
+                elif nums[j]+nums[k] < target : 
+                    j+=1
+                else : 
+                    k-=1
+                
+        output = list({frozenset(x) : x for x in output}.values())
+        return output
+
